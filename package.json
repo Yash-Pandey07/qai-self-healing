@@ -1,0 +1,45 @@
+{
+  "name": "riya_ai",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:strict": "cross-env HEAL_MODE=strict npx playwright test",
+    "test:adaptive": "cross-env HEAL_MODE=adaptive npx playwright test",
+    "test:login": "npx playwright test tests/e2e/login.spec.js --headed",
+    "test:checkout": "npx playwright test tests/e2e/checkout.spec.js --headed",
+    "test:login-form": "npx playwright test tests/e2e/login-form.spec.js --headed",
+    "test:data-healing": "npx playwright test tests/e2e/data-driven-healing.spec.js",
+    "test:showcase": "npx playwright test tests/e2e/showcase-scenarios.spec.js --headed",
+    "test:retail": "npx playwright test tests/e2e/retail-role-flows.spec.js",
+    "test:retail:headed": "npx playwright test tests/e2e/retail-flow-healing.spec.js --headed",
+    "test:retail:complete:headed": "npx playwright test tests/e2e/retail-website-complete.spec.js --headed",
+    "test:retail:healing": "npx playwright test tests/e2e/retail-website-complete.spec.js -g \"🔧 Healing\"",
+    "test:retail:healing:headed": "npx playwright test tests/e2e/retail-website-complete.spec.js -g \"🔧 Healing\" --headed",
+    "test:retail:record": "cross-env RETAIL_STEP_DELAY_MS=1500 npx playwright test tests/e2e/retail-role-flows.spec.js --headed",
+    "report": "npx playwright show-report",
+    "sync-heals": "node src/tools/sync-to-source.js",
+    "dashboard": "node dashboard/server.js"
+  },
+  "keywords": [
+    "playwright",
+    "agentic",
+    "self-healing",
+    "test-automation"
+  ],
+  "author": "Riya",
+  "license": "ISC",
+  "description": "Agentic Playwright Framework with AI-powered self-healing selectors and flow recovery",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.5.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "cross-env": "^7.0.3",
+    "dotenv": "^17.3.1",
+    "openai": "^4.73.0",
+    "uuid": "^11.1.0"
+  }
+}
